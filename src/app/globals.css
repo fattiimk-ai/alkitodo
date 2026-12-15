@@ -1,0 +1,29 @@
+@import 'tailwindcss';
+
+/* The project's design tokens (colours, radius): see _system-docs/design.md. */
+@theme {
+  --color-brand: #1f3a5f;
+  --color-accent: #e0a43a;
+  --color-paper: #f7f5f0;
+  --color-ink: #222222;
+  --color-line: #c9ced6;
+  --color-ok: #3c8d6e;
+  --color-bad: #b5403a;
+}
+
+/*
+ * Fonts: load them in layout.tsx with next/font (`variable: '--font-body'` / `'--font-heading'`) and put both
+ * `.variable` classes on <html>; `font-sans` and `font-display` then use them. Keep this block `inline`: a font
+ * mapped in the plain @theme block is computed on :root, before the variable exists, and never shows.
+ */
+@theme inline {
+  --font-sans: var(--font-body, ui-sans-serif), system-ui, sans-serif;
+  --font-display: var(--font-heading, var(--font-body, ui-sans-serif)), system-ui, sans-serif;
+}
+
+@layer base {
+  body {
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+  }
+}
